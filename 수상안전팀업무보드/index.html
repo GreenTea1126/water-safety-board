@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -15,12 +16,19 @@
   --font-body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root{
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0d171c; --panel:#142128; --sunk:#192a32; --line:#263a44; --fg:#e4edf0; --muted:#8ea2ab;
   --accent:#4cb4cf; --accent-fg:#06222b; --accent-bg:rgba(76,180,207,.15);
   --crit:#ff6b62; --crit-bg:rgba(255,107,98,.13); --warn:#f2a64a; --warn-bg:rgba(242,166,74,.12); --ok:#4cc58c; --chip:#203540;
   --rec:#a99bf0; --rec-bg:rgba(169,155,240,.14); --exp:#f0a868; --exp-bg:rgba(240,168,104,.14); --chk:#7fa8f0; --chk-bg:rgba(127,168,240,.15); --wkend:#111d23;
   color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d171c; --panel:#142128; --sunk:#192a32; --line:#263a44; --fg:#e4edf0; --muted:#8ea2ab;
+  --accent:#4cb4cf; --accent-fg:#06222b; --accent-bg:rgba(76,180,207,.15);
+  --crit:#ff6b62; --crit-bg:rgba(255,107,98,.13); --warn:#f2a64a; --warn-bg:rgba(242,166,74,.12); --ok:#4cc58c; --chip:#203540;
+  --rec:#a99bf0; --rec-bg:rgba(169,155,240,.14); --exp:#f0a868; --exp-bg:rgba(240,168,104,.14); --chk:#7fa8f0; --chk-bg:rgba(127,168,240,.15); --wkend:#111d23;
+  color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;display:flex;flex-direction:column;overflow:hidden;
@@ -36,11 +44,11 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--
 .clock{font-size:24px;font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1;min-width:0}
 .kpi{border-top:3px solid var(--line);background:var(--sunk);padding:6px 12px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.kpi .l{font-size:12.5px;color:var(--muted)}
+.kpi .l{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .kpi .v{font-size:24px;font-weight:600}
 .kpi.crit{border-top-color:var(--crit)} .kpi.crit .v{color:var(--crit)} .kpi.crit.on{background:var(--crit-bg)}
 .kpi.warn{border-top-color:var(--warn)} .kpi.warn .v{color:var(--warn)}
-.kpi.chk{border-top-color:var(--chk)} .kpi.chk .v{color:var(--chk)}
+.kpi.kchk{border-top-color:var(--chk)} .kpi.kchk .v{color:var(--chk)}
 .kpi.exp{border-top-color:var(--exp)} .kpi.exp .v{color:var(--exp)}
 .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .tools select{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13.5px;color:var(--fg)}
@@ -77,6 +85,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) min
 .tag.who{background:var(--panel);border:1px solid var(--line);color:var(--fg)}
 .tag.ck{background:var(--chk-bg);color:var(--chk);font-weight:600}
 .tag.ex{background:var(--exp-bg);color:var(--exp);font-weight:600}
+.tag.pin{background:var(--crit-bg);color:var(--crit);font-weight:600}
 .dday{font-size:15px;font-weight:600;min-width:60px;text-align:right;color:var(--muted)}
 .over .dday{color:var(--crit)} .soon .dday{color:var(--warn)} .review .dday{color:var(--chk)}
 .pen{background:none;border:none;color:var(--muted);font-size:14px;padding:4px 6px;border-radius:4px}
@@ -149,16 +158,72 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) min
 .nmeta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:-6px 0 12px}
 .toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:7px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:90vw}
 .toast.show{opacity:1}
-@media (max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qbar{display:flex;flex-direction:column;gap:6px;background:var(--panel);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.qrow{display:flex;gap:8px;align-items:center}
+.qrow input{flex:1;min-width:0;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:15px}
+.qrow input:focus{border-color:var(--accent);outline:none}
+.qprev{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;font-size:14px;background:var(--accent-bg);border-radius:8px;padding:8px 10px}
+.qprev[hidden]{display:none}
+.qprev .btn{padding:4px 10px}
+/* 빠른 입력(70%) + 소양호 선착장 현황 막대(30%) */
+.qtop{display:flex;gap:10px;align-items:stretch}
+.qtop .qrow{flex:7 1 0;min-width:0}
+.dock{flex:3 1 0;min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:6px 12px;font:inherit;font-size:13.5px;color:var(--fg);text-align:left}
+.dock:hover{border-color:var(--accent)}
+.dock.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.dock.crit{border-left-color:var(--crit);background:var(--crit-bg)}
+.dock>*{flex:none}
+.dock .hint{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.dop{font-weight:700;color:var(--ok)} .dop.warn{color:var(--warn)} .dop.crit{color:var(--crit)}
+@media (max-width:900px){.qtop{flex-direction:column}.dock{flex:none;flex-wrap:wrap;white-space:normal}}
+/* 태블릿·노트북 폭: 현황 숫자칸을 버튼 아래 한 줄로 내려 5칸 가로 유지 */
+@media (max-width:1440px){
+  .kpis{order:3;flex:1 1 100%;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tools{margin-left:auto}
+}
 @media (max-width:900px){
   body{overflow:auto;display:block}
   main{grid-template-columns:minmax(0,1fr)}
   .list{overflow:visible}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%}
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .kpi{flex-direction:column;align-items:flex-start;gap:0;padding:5px 8px 6px}
+  .kpi .l{font-size:12px;max-width:100%}
+  .kpi .v{font-size:22px}
   .day{min-height:58px}
   .ev{font-size:10.5px;padding:0 3px}
 }
+@media (max-width:600px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+/* 예산 현황 */
+.bsum{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:12px}
+.bsum b{color:var(--fg);font-size:15px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.bcat{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.bhead b{font-size:16px}
+.bbar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
+.bbar i{display:block;height:100%;background:var(--accent)}
+.bnums{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);margin:7px 0 10px}
+.bnums .rem b{color:var(--ok);font-size:19px}
+.bnums .rem.low b{color:var(--warn)} .bnums .rem.neg b{color:var(--crit)}
+.bnums b{color:var(--fg)}
+.blines{display:flex;flex-direction:column;gap:5px;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}
+.blines div{display:flex;justify-content:space-between;gap:10px}
+.blines .num{white-space:nowrap}
+/* 이번 주 주요업무 */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.wcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wh{font-size:13px;font-weight:700;color:var(--muted)}
+.wsec{background:var(--sunk);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.wsec.crit{border-left-color:var(--crit)} .wsec.warn{border-left-color:var(--warn)}
+.wsh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.wsh b{font-size:15px} .wsh .num{font-size:15px;font-weight:600}
+.wgrp{font-size:12px;color:var(--muted);margin-top:6px}
+.wline{display:flex;gap:8px;align-items:center;text-align:left;background:none;border:none;border-radius:4px;padding:4px;font:inherit;font-size:13.5px;color:var(--fg);width:100%}
+.wline:hover{background:var(--chip)}
+.wline .wd{flex:none;font-size:12.5px;color:var(--muted);min-width:70px}
+.wline .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wline .tag{flex:none;font-size:11.5px}
 </style></head><body>
 
 <header>
@@ -168,18 +233,27 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) min
     <div class="kpi crit" id="k-over"><span class="l">기한 경과</span><span class="v num" id="v-over">–</span></div>
     <div class="kpi warn"><span class="l">오늘 마감</span><span class="v num" id="v-today">–</span></div>
     <div class="kpi warn"><span class="l">3일 이내</span><span class="v num" id="v-soon">–</span></div>
-    <div class="kpi chk"><span class="l">확인 대기</span><span class="v num" id="v-chk">–</span></div>
+    <div class="kpi kchk"><span class="l">내 확인 대기</span><span class="v num" id="v-chk">–</span></div>
     <div class="kpi exp"><span class="l">유효기간 안내 필요</span><span class="v num" id="v-exp">–</span></div>
   </div>
   <div class="tools">
-    <span class="conn" id="conn">연결 중…</span> <span class="conn" id="myRole" title="이 보드에서 내 권한">권한 확인 중</span>
+    <span class="conn" id="conn">연결 중…</span> <span class="conn" id="myRole" title="이 보드에서 내 권한">권한 확인 중</span> <button class="conn" id="myName" style="background:none;border:none;padding:0;cursor:pointer;text-decoration:underline" title="보드에서 쓸 내 이름 바꾸기" hidden></button>
     <label class="hint" for="who">보기</label><select id="who"></select>
+    <button class="btn" id="themeBtn" title="화면 모드 바꾸기">화면: 자동</button>
     <button class="btn" id="ruleBtn">이용 규칙</button>
+    <button class="btn" id="wkBtn">이번 주 주요업무</button>
+    <button class="btn" id="budBtn">예산 현황</button>
     <button class="btn" id="noteBtn">업무절차</button>
     <button class="btn" id="setBtn" hidden>설정</button>
   </div>
 </header>
 
+<div class="qbar">
+  <div class="qtop"><div class="qrow"><label for="qIn" class="hint" style="white-space:nowrap;font-weight:600;color:var(--fg)">빠른 입력</label>
+  <input id="qIn" autocomplete="off" placeholder="예) 추곡리 이행확인 다음주 금요일까지 박주영 확인  ·  민원: 하천점용 신청(○○리) 11/20  ·  완료: 이행확인"></div>
+  <button class="dock" id="dockBar" title="소양호 선착장 현황 보기"><b>⚓ 소양호 선착장</b><span class="hint">불러오는 중…</span></button></div>
+  <div class="qprev" id="qPrev" hidden></div>
+</div>
 <main>
   <section class="col">
     <div class="colhead"><h2>할 일<span class="sub">민원·유효기간 안내 포함 · 마감 빠른 순</span></h2><button class="add" id="addTask">+ 추가</button></div>
@@ -209,11 +283,11 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) min
 const DEFAULT_AREAS=['하천점용허가','수상레저','유·도선','단속','선착장 민간위탁','선착장 시설보수','관공선','예산·회계·서무','기타'];
 const DEFAULT_HOLIDAYS=['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-02','2026-05-05','2026-05-25','2026-06-03','2026-08-17','2026-09-24','2026-09-25','2026-09-28','2026-10-05','2026-10-09','2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-04','2027-10-11','2027-12-27'];
 const EXP_KINDS=['수상레저사업 등록','하천점용허가','유·도선사업 면허','계약','기타'];
-const EXP_STATUS=['안내 전','안내 완료','갱신 처리중','갱신 완료','종료'];
+const EXP_STATUS=['안내 전','안내 완료'];
 const HIDE_TODO_KINDS=['하천점용허가']; // 할 일·달력에는 올리지 않고 유효기간 탭에서만 관리
 const EXP_CHECKS=['유효기간 산정 확인','구비서류 충족 확인','영업 실적·운영 여부 확인'];
-const ST={tasks:[],recs:[],recdone:new Set(),notes:[],expiry:[],areas:DEFAULT_AREAS,members:[],holidays:DEFAULT_HOLIDAYS,lead:60,
-  loaded:{tasks:false,recs:false,recdone:false,notes:false,expiry:false}};
+const ST={tasks:[],recs:[],recdone:new Set(),notes:[],expiry:[],areas:DEFAULT_AREAS,members:[],holidays:DEFAULT_HOLIDAYS,lead:60,autoRules:[],people:{},budget:null,
+  dock:null,loaded:{tasks:false,recs:false,recdone:false,notes:false,expiry:false,people:false,dock:false}};
 let _w='all';try{_w=localStorage.getItem('team-board-who')||'all'}catch(e){}
 const UI={who:_w,showDone:false,right:'rec',calY:new Date().getFullYear(),calM:new Date().getMonth()};
 let db=null,user=null,me=null,isAdmin=false,canWrite=null,roleName='확인 중';
@@ -234,11 +308,21 @@ const weekStart=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));r
 const lastDom=(y,m)=>new Date(y,m+1,0).getDate();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const myName=()=>(me&&ST.people[me])||'';
+const defOwner=()=>UI.who!=='all'&&UI.who!=='__none'?UI.who:myName();
+const isMyReview=x=>{const c=x.x?x.x.checker:x.checker;return !!c&&(c===myName()||(UI.who!=='all'&&UI.who!=='__none'&&c===UI.who))};
 const keep=o=>UI.who==='all'||o===UI.who||(UI.who==='__none'&&!o);
 const keepTask=x=>UI.who==='all'||x.owner===UI.who||x.checker===UI.who||(UI.who==='__none'&&!x.owner);
 
 /* ============ 개인정보 차단 ============ */
 const PII=[[/(01[016789])[-.\s]?\d{3,4}[-.\s]?\d{4}/,'휴대전화 번호'],[/0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}/,'전화번호'],[/\d{6}[-\s]?[1-8]\d{6}/,'주민등록번호'],[/[\w.+-]+@[\w-]+\.[\w.]+/,'이메일 주소']];
+/* 자동 크로스체크: "키워드, 키워드 → 확인자 / 대체 확인자" (분야명도 키워드로 쓸 수 있음) */
+function parseRule(line){const m=String(line).split(/→|->|=>/);if(m.length<2)return null;const keys=m[0].split(/[,，]/).map(s=>s.trim()).filter(Boolean);const who=m[1].split(/[\/,，]/).map(s=>s.trim()).filter(Boolean);return keys.length&&who.length?{keys,who}:null}
+function autoChecker(title,area,owner){
+  const s=(title||'')+' '+(area||'');
+  for(const line of ST.autoRules||[]){const r=parseRule(line);if(!r)continue;if(r.keys.some(k=>s.includes(k))){const c=r.who.find(w=>w!==owner);if(c)return {checker:c,rule:line}}}
+  return null;
+}
 function piiCheck(...vals){const s=vals.join(' ');for(const [re,name] of PII)if(re.test(s))return name;return null}
 
 /* ============ 유효기간 ============ */
@@ -247,7 +331,6 @@ function expNotice(x){if(!isDate(x.expire))return '';const lead=Number(x.lead)>0
 function expTodo(x){
   if(!isDate(x.expire)||x.archived)return null;
   if(x.status==='안내 전')return {due:expNotice(x),label:'갱신 안내'};
-  if(x.status==='안내 완료'||x.status==='갱신 처리중')return {due:x.expire,label:'만료'};
   return null;
 }
 
@@ -278,7 +361,7 @@ function recOccur(from,to){
 }
 
 /* ============ 렌더 ============ */
-const whoTag=x=>{let s='';if(x.owner)s+=`<span class="tag who">담당 ${esc(x.owner)}</span>`;if(x.checker)s+=`<span class="tag ck">확인 ${esc(x.checker)}</span>`;return s};
+const whoTag=x=>{let s='';if(x.owner)s+=`<span class="tag who">담당 ${esc(x.owner)}</span>`;if(x.checker)s+=`<span class="tag ck">확인 ${esc(x.checker)}${x.autoCheck?' · 자동':''}</span>`;return s};
 function stateCls(o){if(o.done)return 'done';if(o.review)return 'review';if(!o.due)return 'ok';const n=diff(o.due);return n<0?'over':n<=3?'soon':'ok'}
 function itemHTML(o){
   const nd=!o.due,n=nd?null:diff(o.due);
@@ -288,7 +371,7 @@ function itemHTML(o){
       <div class="title" title="${esc(o.title)}">${esc(o.title)}</div>
       <div class="meta">${o.tags||''}${nd?'<span>기한 없음</span>':`<span class="num">${short(o.due)}</span>`}${o.extra||''}</div>
     </div>
-    ${o.review?`<button class="okbtn" data-act="confirm" data-id="${esc(o.id)}" aria-label="확인 완료">확인</button>`:''}
+    ${o.review&&o.canConfirm!==false?`<button class="okbtn" data-act="confirm" data-id="${esc(o.id)}" aria-label="확인 완료">확인</button>`:''}
     ${o.noteId?`<button class="notebtn" data-act="note" data-id="${esc(o.noteId)}">업무절차</button>`:''}
     <div class="dday num">${o.done?'완료':o.review?'확인 대기':nd?'—':ddayText(n)}</div>
     <button class="pen" aria-label="수정" data-act="edit" data-kind="${o.editKind||o.kind}" data-id="${esc(o.editId||o.id)}">✎</button>
@@ -305,31 +388,36 @@ function workHTML(w){
     tags:`<span class="tag ex">${esc(x.kind||'유효기간')} · ${esc(x.status)}</span>`+whoTag(x),extra:`<span>만료 ${short(x.expire)}</span>`});
   const mw=x.type==='mw';
   return itemHTML({kind:'task',id:w.id,title:(x.pri==='높음'&&!w.done?'★ ':'')+x.title,due:w.due,done:w.done,review:w.review,noteId:noteFor(x.title),
-    tags:(mw?`<span class="tag mw">민원${x.no?' '+esc(x.no):''}</span>`:'')+(x.area?`<span class="tag">${esc(x.area)}</span>`:'')+whoTag(x),
+    tags:(x.pinned&&!w.done?'<span class="tag pin">📌 고정</span>':'')+(mw?`<span class="tag mw">민원${x.no?' '+esc(x.no):''}</span>`:'')+(x.area?`<span class="tag">${esc(x.area)}</span>`:'')+whoTag(x),
     extra:w.done?(x.doneAt?`<span>완료 ${short(x.doneAt)}</span>`:''):(x.memo?`<span>· ${esc(x.memo)}</span>`:'')});
 }
 function recHTML(o,label){return itemHTML({kind:'rec',id:o.key,editKind:'recdef',editId:o.r.id,title:o.r.title,due:o.due,done:o.done,noteId:noteFor(o.r.title),
   tags:(o.r.area?`<span class="tag">${esc(o.r.area)}</span>`:'')+whoTag(o.r),extra:`<span>${label}</span>${o.r.memo?`<span>· ${esc(o.r.memo)}</span>`:''}`})}
 function expRowHTML(x){
   const t=expTodo(x),due=t?t.due:x.expire;
-  return itemHTML({kind:'exp',id:x.id,title:x.title,due:due||'',done:x.status==='갱신 완료'||x.status==='종료',noteId:noteFor(x.title),
+  return itemHTML({kind:'exp',id:x.id,title:x.title,due:due||'',done:x.status!=='안내 전',noteId:noteFor(x.title),
     tags:`<span class="tag ex">${esc(x.kind||'유효기간')} · ${esc(x.status)}</span>`+whoTag(x),
     extra:`<span>만료 ${isDate(x.expire)?short(x.expire):'-'}${x.status==='안내 전'&&t?' · 안내일 '+short(t.due):''}</span>`});
 }
 
 function render(){
+  renderDock();
   const ready=ST.loaded.tasks&&ST.loaded.expiry;
   const all=workItems(),open=all.filter(x=>!x.done),done=all.filter(x=>x.done).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
   if(ready){
     let h='';
     if(!open.length)h+='<div class="empty">남은 할 일이 없어요.<br>+ 추가에서 할 일이나 민원을 넣으세요. 달력의 날짜를 눌러도 추가할 수 있어요.</div>';
-    const rv=open.filter(x=>x.review);
-    if(rv.length){h+=`<div class="group"><span>확인 대기 · 확인자가 체크해야 완료돼요</span><span class="num">${rv.length}</span></div>`;rv.forEach(x=>h+=workHTML(x))}
-    const rest=open.filter(x=>!x.review);
+    const isPin=x=>x.kind==='task'&&!!x.x.pinned&&!x.review;
+    const pinned=open.filter(isPin);
+    if(pinned.length){h+=`<div class="group"><span>📌 상단 고정</span><span class="num">${pinned.length}</span></div>`;pinned.forEach(x=>h+=workHTML(x))}
+    const rv=open.filter(x=>x.review),myRv=rv.filter(isMyReview),otherRv=rv.filter(x=>!isMyReview(x));
+    if(myRv.length){h+=`<div class="group"><span>내가 확인할 것 · [확인]을 누르면 완료돼요</span><span class="num">${myRv.length}</span></div>`;myRv.forEach(x=>h+=workHTML(x))}
+    const rest=open.filter(x=>!x.review&&!isPin(x));
     [['기한 경과',x=>x.due&&diff(x.due)<0],['오늘',x=>x.due&&diff(x.due)===0],['7일 이내',x=>x.due&&diff(x.due)>0&&diff(x.due)<=7],['이후',x=>x.due&&diff(x.due)>7],['기한 없음 · 신경 쓸 것',x=>!x.due]].forEach(([name,f])=>{
       const g=rest.filter(f);if(!g.length)return;
       h+=`<div class="group"><span>${name}</span><span class="num">${g.length}</span></div>`;g.forEach(x=>h+=workHTML(x));
     });
+    if(otherRv.length){h+=`<button class="toggle" data-act="showRv">${UI.showRv?'▾':'▸'} 다른 사람이 확인 중 ${otherRv.length}건</button>`;if(UI.showRv)otherRv.forEach(x=>h+=workHTML(x))}
     h+=`<button class="toggle" data-act="showDone">${UI.showDone?'▾':'▸'} 완료 ${done.length}건</button>`;
     if(UI.showDone)done.slice(0,30).forEach(x=>h+=workHTML(x));
     document.getElementById('taskList').innerHTML=h;
@@ -355,7 +443,7 @@ function render(){
     h+=`<div class="group"><span>관리 중</span><span class="num">${act.length}</span></div>`;
     if(!act.length)h+='<div class="empty">관리 중인 유효기간이 없어요.<br>+ 유효기간에서 등록·허가를 넣으세요.</div>';
     act.forEach(x=>h+=expRowHTML(x));
-    if(fin.length){h+=`<div class="group"><span>갱신 완료 · 종료</span><span class="num">${fin.length}</span></div>`;fin.forEach(x=>h+=expRowHTML(x))}
+    if(fin.length){h+=`<div class="group"><span>안내 완료</span><span class="num">${fin.length}</span></div>`;fin.forEach(x=>h+=expRowHTML(x))}
     rl.innerHTML=h;
   }
   renderCal(all);
@@ -366,13 +454,14 @@ function render(){
     document.getElementById('k-over').classList.toggle('on',over>0);
     document.getElementById('v-today').textContent=dues.filter(d=>diff(d)===0).length;
     document.getElementById('v-soon').textContent=dues.filter(d=>diff(d)>0&&diff(d)<=3).length;
-    document.getElementById('v-chk').textContent=open.filter(x=>x.review).length;
+    document.getElementById('v-chk').textContent=open.filter(x=>x.review&&isMyReview(x)).length;
     document.getElementById('v-exp').textContent=ST.expiry.filter(x=>!x.archived&&keep(x.owner)&&x.status==='안내 전'&&isDate(x.expire)&&diff(expNotice(x))<=0).length;
   }
+  if(UI.wkOpen&&!back.hidden){const v=document.getElementById('w-view');if(v)v.innerHTML=wkHTML(wkData())}
 }
 function dayEvents(all,recs,d){
   const ev=[];
-  all.filter(x=>x.due===d).forEach(x=>ev.push({type:x.kind==='exp'?'exp':x.review?'review':x.x.type==='mw'?'mw':'',title:x.title,done:x.done,over:!x.done&&!x.review&&diff(d)<0}));
+  all.filter(x=>x.due===d&&(!x.review||isMyReview(x))).forEach(x=>ev.push({type:x.kind==='exp'?'exp':x.review?'review':x.x.type==='mw'?'mw':'',title:x.title,done:x.done,over:!x.done&&!x.review&&diff(d)<0}));
   recs.filter(x=>x.due===d).forEach(x=>ev.push({type:'rec',title:x.r.title,done:x.done,over:!x.done&&diff(d)<0}));
   return ev.sort((a,b)=>a.done-b.done);
 }
@@ -420,14 +509,20 @@ const stamp=()=>({updatedBy:me,updatedAt:todayStr()});
 
 async function start(){
   try{user=await claude.use('user')}catch(e){user=null}
-  if(user){try{isAdmin=!!user.isOwner()}catch(e){isAdmin=false}try{me=await user.id()}catch(e){me=null}
-    let ed=false;try{ed=!!user.canEdit()}catch(e){}
+  let claimOwner=false,ed=false;
+  if(user){try{claimOwner=!!user.isOwner()}catch(e){}try{me=await user.id()}catch(e){me=null}
+    try{ed=!!user.canEdit()}catch(e){}
     try{const c=user.can('data.write');canWrite=(c===true||c===false)?c:null}catch(e){canWrite=null}
-    roleName=isAdmin?'소유자':ed?'편집자':canWrite===false?'보기 전용':canWrite===true?'기여자':'확인 불가';
-  }else{roleName='로그인 필요';canWrite=false}
-  const rb=document.getElementById('myRole');rb.textContent='내 권한: '+roleName;rb.classList.toggle('bad',canWrite===false);
-  if(canWrite===false)document.querySelectorAll('.add').forEach(b=>b.hidden=true);
-  document.getElementById('setBtn').hidden=!isAdmin;
+  }else{canWrite=false}
+  // 관리자 판정: 저장소의 config/owner(id)와 내 id가 같을 때만. config는 서버에서 소유자만 쓸 수 있음
+  const updateRole=ownerId=>{
+    isAdmin=!!(me&&ownerId&&ownerId===me);
+    roleName=!user?'로그인 필요':isAdmin?'소유자':ownerId===undefined?'확인 중':ed?'편집자':canWrite===false?'보기 전용':canWrite===true?'기여자':'확인 불가';
+    const rb=document.getElementById('myRole');rb.textContent='내 권한: '+roleName;rb.classList.toggle('bad',canWrite===false);
+    document.querySelectorAll('.add').forEach(b=>b.hidden=canWrite===false);
+    document.getElementById('setBtn').hidden=!isAdmin;
+  };
+  updateRole(undefined);
   let ns=null;
   try{ns=await claude.use('db')}catch(e){ns=null}
   if(!ns){setConn('저장소에 연결할 수 없음',true);['taskList','rightList'].forEach(id=>document.getElementById(id).innerHTML='<div class="empty">데이터를 불러올 수 없어요.<br>claude.ai에 로그인한 상태로 열어 주세요.</div>');return}
@@ -440,6 +535,12 @@ async function start(){
   const docs=s=>s.docs.map(d=>({id:d.id,...d.data()}));
   sub('tasks',docs);sub('recs',docs);sub('notes',docs);sub('expiry',docs);
   sub('recdone',s=>new Set(s.docs.map(d=>d.id)));
+  db.collection('people').onSnapshot(s=>{const m={};s.docs.forEach(x=>{const v=x.data();if(v&&v.name)m[x.id]=v.name});ST.people=m;ST.loaded.people=true;updateMe();render()},()=>{});
+  db.doc('config/owner').onSnapshot(async s=>{
+    const o=s.exists?s.data():null;
+    if(!o&&claimOwner&&me){try{await db.doc('config/owner').set({id:me})}catch(e){}return}
+    updateRole(o&&o.id?o.id:null);render();
+  },()=>updateRole(null));
   let firstCfg=true;
   db.doc('config/settings').onSnapshot(s=>{
     const d=s.exists?s.data():null;
@@ -447,12 +548,16 @@ async function start(){
     ST.members=d&&Array.isArray(d.members)?d.members:[];
     ST.holidays=d&&Array.isArray(d.holidays)?d.holidays:DEFAULT_HOLIDAYS;
     ST.lead=d&&Number(d.lead)>0?Number(d.lead):60;
+    ST.autoRules=d&&Array.isArray(d.autoCheck)?d.autoCheck:[];
     if(firstCfg&&!s.metadata.fromCache){firstCfg=false;mark()}
-    renderWho();render();
+    renderWho();updateMe();render();
   },fail);
+  db.doc('config/budget').onSnapshot(s=>{ST.budget=s.exists?s.data():null;if(UI.budOpen&&!back.hidden&&modal.querySelector('#b-view'))openBudget()},()=>{});
+  db.doc('dock/status').onSnapshot(s=>{ST.dock=s.exists?s.data():null;ST.loaded.dock=true;renderDock()},()=>{ST.loaded.dock=true;renderDock()});
 }
 async function nameOf(id){
   if(!id)return '';
+  if(ST.people[id])return ST.people[id]+(id===me?'(나)':'');
   if(id===me)return '나';
   try{const ps=await user.profiles([id]);return (ps[id]&&ps[id].name)||'팀원'}catch(e){return '팀원'}
 }
@@ -469,7 +574,7 @@ async function fillLog(x){
 /* ============ 입력창 ============ */
 const back=document.getElementById('back'),modal=document.getElementById('modal');
 function show(html,wide){modal.className='modal'+(wide?' wide':'');modal.innerHTML=html;back.hidden=false;setTimeout(()=>{const f=modal.querySelector('input,select');f&&f.focus()},30)}
-function closeModal(){back.hidden=true;modal.innerHTML='';UI.dayOpen=null}
+function closeModal(){back.hidden=true;modal.innerHTML='';UI.dayOpen=null;UI.budOpen=false;UI.wkOpen=false;setTimeout(()=>{try{updateMe()}catch(e){}},300)}
 back.addEventListener('click',e=>{if(e.target===back)closeModal()});
 const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
 const opts=(list,v,blank)=>(blank?`<option value="">${blank}</option>`:'')+list.map(a=>`<option ${a===v?'selected':''}>${esc(a)}</option>`).join('')+(v&&!list.includes(v)?`<option selected>${esc(v)}</option>`:'');
@@ -478,12 +583,15 @@ const memOpts=(v,blank)=>opts(ST.members,v,blank||'-');
 const PIIBOX='<div class="warnbox">민원인·신청인·업체 대표의 이름, 연락처, 주소, 주민번호는 적지 마세요. "○○리 하천점용 민원"처럼 익명으로 적어 주세요. 번호 형식이 들어가면 저장되지 않아요.</div>';
 function footBtns(kind,id){
   if(!id)return '';
-  return `<button class="btn" id="archBtn" data-kind="${kind}" data-id="${esc(id)}">보관(숨기기)</button>`+(isAdmin?` <button class="btn danger" id="delBtn" data-kind="${kind}" data-id="${esc(id)}">완전 삭제</button>`:'');
+  const list={task:ST.tasks,exp:ST.expiry,rec:ST.recs,note:ST.notes}[kind]||[];
+  const x=list.find(v=>v.id===id);
+  const mine=!!(x&&me&&x.createdBy===me);
+  return `<button class="btn" id="archBtn" data-kind="${kind}" data-id="${esc(id)}">보관(숨기기)</button>`+((isAdmin||mine)?` <button class="btn danger" id="delBtn" data-kind="${kind}" data-id="${esc(id)}">${isAdmin?'완전 삭제':'삭제 (내가 작성)'}</button>`:'');
 }
 function blockPII(...v){const p=piiCheck(...v);if(p){toast(p+' 형식이 있어 저장하지 않았어요. 개인정보는 적지 마세요.');return true}return false}
 
 function openTask(id,date,preset){
-  const x=id?ST.tasks.find(v=>v.id===id):{title:'',type:preset||'task',area:'',due:date||todayStr(),pri:'보통',owner:UI.who!=='all'&&UI.who!=='__none'?UI.who:'',checker:'',no:'',memo:''};if(!x)return;
+  const x=id?ST.tasks.find(v=>v.id===id):{title:'',type:preset||'task',area:'',due:date||todayStr(),pri:'보통',owner:defOwner(),checker:'',no:'',memo:''};if(!x)return;
   const mw=x.type==='mw';
   show(`<h3>${id?(mw?'민원 수정':'할 일 수정'):'새로 추가'}</h3>
   ${id?'':`<div class="seg"><button data-seg="task" class="${!mw?'on':''}">할 일</button><button data-seg="mw" class="${mw?'on':''}">민원</button></div>`}
@@ -496,6 +604,7 @@ function openTask(id,date,preset){
   <div class="hint" style="margin:-4px 0 10px">확인자를 정하면 담당자가 체크한 뒤 '확인 대기'가 되고, 확인자가 [확인]을 눌러야 완료돼요.${ST.members.length?'':' 팀원 이름은 설정에서 넣을 수 있어요.'}</div>
   <div class="row2"><div class="f"><label for="t-pri">우선순위</label><select id="t-pri">${['높음','보통','낮음'].map(p=>`<option ${p===x.pri?'selected':''}>${p}</option>`).join('')}</select></div>
   ${mw?`<div class="f"><label for="t-no">접수번호 (선택)</label><input id="t-no" value="${esc(x.no)}"></div>`:'<div></div>'}</div>
+  <label class="hint" style="display:flex;gap:6px;align-items:center;margin:-2px 0 10px;color:var(--fg);font-size:13.5px"><input type="checkbox" id="t-pin" ${x.pinned?'checked':''}> 📌 할 일 목록 맨 위에 고정 (완료하면 고정에서 빠져요)</label>
   <div class="f"><label for="t-memo">메모</label><textarea id="t-memo">${esc(x.memo)}</textarea></div>
   <div class="log" id="log"></div>
   <div class="mfoot"><div class="l">${footBtns('task',id)}${id?` <button class="btn" id="postBtn">다음 근무일로 미루기</button>`:''}</div>
@@ -503,7 +612,8 @@ function openTask(id,date,preset){
   fillLog(id?x:null);
   modal.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{const k=val('x-title');openTask(null,date,b.dataset.seg);document.getElementById('x-title').value=k});
   document.getElementById('saveBtn').onclick=async()=>{
-    const d={title:val('x-title'),type:x.type||'task',area:val('t-area'),due:val('t-due'),pri:val('t-pri'),owner:val('t-owner'),checker:val('t-checker'),no:mw?val('t-no'):'',memo:val('t-memo'),...stamp()};
+    const d={title:val('x-title'),type:x.type||'task',area:val('t-area'),due:val('t-due'),pri:val('t-pri'),owner:val('t-owner'),checker:val('t-checker'),no:mw?val('t-no'):'',memo:val('t-memo'),pinned:!!(document.getElementById('t-pin')||{}).checked,...stamp()};
+    if(!id&&!d.checker){const a=autoChecker(d.title,d.area,d.owner);if(a){d.checker=a.checker;d.autoCheck=true;toast('자동 크로스체크: 확인자 '+a.checker)}}
     if(!d.title)return toast('내용을 입력하세요');
     if(d.due&&!isDate(d.due))return toast('날짜 형식을 확인하세요');
     if(d.checker&&d.checker===d.owner)return toast('확인자는 담당자와 다른 사람으로 정해 주세요');
@@ -515,7 +625,7 @@ function openTask(id,date,preset){
   if(pb)pb.onclick=async()=>{let d=addDays(x.due&&x.due>=todayStr()?x.due:todayStr(),1);while(!isBiz(d))d=addDays(d,1);if(await write(()=>db.doc('tasks/'+id).update({due:d,...stamp()}),short(d)+'로 미뤘어요'))closeModal()};
 }
 function openExp(id){
-  const x=id?ST.expiry.find(v=>v.id===id):{title:'',kind:EXP_KINDS[0],expire:'',lead:'',status:'안내 전',owner:UI.who!=='all'&&UI.who!=='__none'?UI.who:'',checker:'',checks:[],memo:''};if(!x)return;
+  const x=id?ST.expiry.find(v=>v.id===id):{title:'',kind:EXP_KINDS[0],expire:'',lead:'',status:'안내 전',owner:defOwner(),checker:'',checks:[],memo:''};if(!x)return;
   const ck=Array.isArray(x.checks)?x.checks:[];
   show(`<h3>${id?'유효기간 수정':'유효기간 등록'}</h3>
   ${PIIBOX}
@@ -525,10 +635,8 @@ function openExp(id){
   <div class="row2"><div class="f"><label for="e-exp">유효기간 만료일</label><input type="date" id="e-exp" value="${esc(x.expire)}"></div>
   <div class="f"><label for="e-lead">며칠 전에 안내할지 (비우면 ${ST.lead}일)</label><input type="number" min="1" id="e-lead" value="${esc(x.lead)}"></div></div>
   <div class="calc" id="e-calc"></div>
-  <div class="row2" style="margin-top:8px"><div class="f"><label for="e-owner">담당자</label><select id="e-owner">${memOpts(x.owner)}</select></div>
-  <div class="f"><label for="e-checker">확인자</label><select id="e-checker">${memOpts(x.checker,'없음')}</select></div></div>
-  <div class="f"><span class="lab">갱신 처리 전 점검 (확인자와 함께)</span><div class="checks">${EXP_CHECKS.map((c,i)=>`<label><input type="checkbox" id="e-c${i}" ${ck[i]?'checked':''}>${c}</label>`).join('')}</div>
-  <div class="hint">만료일이 지난 신청은 갱신이 아니라 신규 등록 대상인지 먼저 확인하세요. 유효기간은 관련 법령 기준으로 다시 계산해 보세요.</div></div>
+  <div class="row2" style="margin-top:8px"><div class="f"><label for="e-owner">담당자</label><select id="e-owner">${memOpts(x.owner)}</select></div><div></div></div>
+  <div class="hint" style="margin-bottom:10px">이 보드는 만료 전 안내 시점만 알려줘요. 안내문을 보내면 '안내 완료'로 바꾸면 끝이에요.</div>
   <div class="f"><label for="e-memo">메모</label><textarea id="e-memo">${esc(x.memo)}</textarea></div>
   <div class="log" id="log"></div>
   <div class="mfoot"><div class="l">${footBtns('exp',id)}</div><div class="r"><button class="btn" data-close>취소</button><button class="btn primary" id="saveBtn">저장</button></div></div>`);
@@ -536,10 +644,8 @@ function openExp(id){
   const calc=()=>{const e=val('e-exp'),c=document.getElementById('e-calc');if(!isDate(e)){c.textContent='';return}const n=expNotice({expire:e,lead:val('e-lead')});c.textContent='안내일: '+n+' ('+DOW[parse(n).getDay()]+') · 만료까지 '+ddayText(diff(e))};
   ['e-exp','e-lead'].forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
   document.getElementById('saveBtn').onclick=async()=>{
-    const d={title:val('e-title'),kind:val('e-kind'),status:val('e-status'),expire:val('e-exp'),lead:val('e-lead')?Number(val('e-lead')):'',owner:val('e-owner'),checker:val('e-checker'),checks:EXP_CHECKS.map((_,i)=>document.getElementById('e-c'+i).checked),memo:val('e-memo'),...stamp()};
+    const d={title:val('e-title'),kind:val('e-kind'),status:val('e-status'),expire:val('e-exp'),lead:val('e-lead')?Number(val('e-lead')):'',owner:val('e-owner'),memo:val('e-memo'),...stamp()};
     if(!d.title||!isDate(d.expire))return toast('건명과 만료일을 입력하세요');
-    if(d.checker&&d.checker===d.owner)return toast('확인자는 담당자와 다른 사람으로 정해 주세요');
-    if(d.status==='갱신 완료'&&d.checker&&!d.checks.every(Boolean))return toast('갱신 완료 전에 점검 항목 3개를 모두 체크하세요');
     if(blockPII(d.title,d.memo))return;
     const ok=id?await write(()=>db.doc('expiry/'+id).update(d),'저장했어요'):await write(()=>db.doc('expiry/'+newId('e-')).set({...d,createdBy:me,createdAt:todayStr()}),'등록했어요');
     if(ok)closeModal();
@@ -634,16 +740,227 @@ function openSettings(){
   if(!isAdmin)return;
   show(`<h3>설정 <span class="hint">보드 소유자만 바꿀 수 있어요</span></h3>
   <div class="f"><label for="s-mem">팀원 (한 줄에 한 명 · 담당자·확인자 목록에 쓰여요)</label><textarea id="s-mem" style="min-height:100px" placeholder="예) 팀장&#10;주무관 김○○">${esc(ST.members.join('\n'))}</textarea></div>
+  <div class="f"><label for="s-auto">자동 크로스체크 규칙 (한 줄에 하나)</label><textarea id="s-auto" style="min-height:90px" placeholder="예) 갱신, 말소, 등록 → 팀장 / 박주영&#10;예) 하천점용허가 → 이동현 / 박주영">${esc((ST.autoRules||[]).join('\n'))}</textarea>
+  <div class="hint">할 일 이름이나 분야에 왼쪽 단어가 들어가면, 새로 등록할 때 오른쪽 사람이 확인자로 자동 지정돼요. 첫 번째 사람이 담당자 본인이면 다음 사람이 지정돼요. 이미 있는 항목에는 적용되지 않아요.</div></div>
   <div class="row2"><div class="f"><label for="s-lead">유효기간 기본 안내 시점 (만료 며칠 전)</label><input type="number" min="1" id="s-lead" value="${esc(ST.lead)}"></div><div></div></div>
   <div class="f"><label for="s-areas">업무분야 (한 줄에 하나)</label><textarea id="s-areas" style="min-height:120px">${esc(ST.areas.join('\n'))}</textarea></div>
   <div class="f"><label for="s-hol">공휴일 (YYYY-MM-DD, 한 줄에 하나 · 대체공휴일 포함)</label><textarea id="s-hol" style="min-height:110px">${esc(ST.holidays.join('\n'))}</textarea></div>
   <div class="mfoot"><div></div><div class="r"><button class="btn" data-close>닫기</button><button class="btn primary" id="saveBtn">저장</button></div></div>`);
   document.getElementById('saveBtn').onclick=async()=>{
     const lines=id=>val(id).split('\n').map(s=>s.trim()).filter(Boolean);
-    const d={members:[...new Set(lines('s-mem'))],areas:lines('s-areas'),holidays:[...new Set(lines('s-hol').filter(isDate))].sort(),lead:Number(val('s-lead'))>0?Number(val('s-lead')):60};
+    const d={members:[...new Set(lines('s-mem'))],areas:lines('s-areas'),holidays:[...new Set(lines('s-hol').filter(isDate))].sort(),lead:Number(val('s-lead'))>0?Number(val('s-lead')):60,autoCheck:lines('s-auto').filter(l=>parseRule(l))};
     if(blockPII(d.members.join(' ')))return;
     if(await write(()=>db.doc('config/settings').set(d),'설정을 저장했어요'))closeModal();
   };
+}
+
+/* ============ 예산 현황 ============ */
+const won=n=>Number(n||0).toLocaleString('ko-KR')+'원';
+const isPlan=i=>!!i.plan||/예정/.test(String(i.name||''));
+const budUsed=c=>(c.items||[]).filter(i=>!isPlan(i)).reduce((s,i)=>s+(Number(i.amt)||0),0);
+const budPlan=c=>(c.items||[]).filter(isPlan).reduce((s,i)=>s+(Number(i.amt)||0),0);
+function budParse(raw){
+  const out={asOf:'',cats:[],warn:[]};let cur=null;const Y=new Date().getFullYear();
+  String(raw||'').split('\n').forEach(line=>{
+    const s=line.trim();if(!s)return;
+    let m=s.match(/(?:(\d{4})\s*[.\-/]\s*)?(\d{1,2})\s*[.\-/]\s*(\d{1,2})\s*\.?\s*기준/);
+    if(m&&!out.asOf){const d=(m[1]||Y)+'-'+pad(+m[2])+'-'+pad(+m[3]);if(isDate(d))out.asOf=d}
+    m=s.match(/^[■□◆◇▶●]\s*(.+?)\s*[:：]?\s*(\d[\d,]*)\s*원\s*$/);
+    if(m){cur={name:m[1].trim(),total:+m[2].replace(/,/g,''),items:[],stated:null};out.cats.push(cur);return}
+    m=s.match(/^[-–·ㆍ•*]\s*(.+?)\s*[:：]?\s*(\d[\d,]*)\s*원\s*$/);
+    if(m&&cur){const nm=m[1].trim(),a=+m[2].replace(/,/g,'');if(/^잔액/.test(nm))cur.stated=a;else cur.items.push({name:nm,amt:a})}
+  });
+  out.cats.forEach(c=>{const r=c.total-budUsed(c)-budPlan(c);if(c.stated!=null&&c.stated!==r)out.warn.push(c.name+': 적힌 잔액 '+won(c.stated)+' ≠ 계산한 잔액 '+won(r))});
+  out.cats=out.cats.map(({stated,...c})=>c);
+  return out;
+}
+function budText(b){
+  const d=b.asOf?parse(b.asOf):null;
+  let s='[수상팀 예산 현황]'+(d?' '+(d.getMonth()+1)+'.'+d.getDate()+'. 기준':'')+'\n';
+  (b.cats||[]).forEach(c=>{s+='\n■ '+c.name+' '+won(c.total)+'\n';(c.items||[]).forEach(i=>s+=' - '+i.name+' '+won(i.amt)+'\n');s+=' - 잔액 '+won(c.total-budUsed(c)-budPlan(c))+'\n'});
+  return s.trim();
+}
+function budCatHTML(c){
+  const used=budUsed(c),plan=budPlan(c),rem=c.total-used,after=rem-plan;
+  const pct=c.total?Math.min(100,Math.round(used/c.total*100)):0,ppct=c.total?Math.max(0,Math.min(100-pct,Math.round(plan/c.total*100))):0;
+  const cls=after<0?'neg':c.total&&after/c.total<0.1?'low':'';
+  const ex=(c.items||[]).filter(i=>!isPlan(i)),pl=(c.items||[]).filter(isPlan);
+  const line=i=>`<div><span>${esc(i.name)}</span><span class="num">${won(i.amt)}</span></div>`;
+  return `<div class="bcat">
+    <div class="bhead"><b>${esc(c.name)}</b><span class="hint">품의 가능액 <span class="num">${won(c.total)}</span></span></div>
+    <div class="bbar" style="display:flex"><i style="width:${pct}%"></i><i style="width:${ppct}%;opacity:.35"></i></div>
+    <div class="bnums"><span>집행 <b class="num">${won(used)}</b>${plan?` · 예정 <b class="num">${won(plan)}</b>`:''}</span><span class="rem ${cls}">잔액 <b class="num">${won(rem)}</b></span></div>
+    ${plan?`<div class="hint" style="text-align:right;margin:-6px 0 8px">예정 업무까지 쓰면 남는 돈 <b class="num" style="color:var(--fg)">${won(after)}</b></div>`:''}
+    <div class="blines">${ex.length?ex.map(line).join(''):'<div class="hint">집행 내역 없음</div>'}
+    ${pl.length?`<div class="hint" style="margin-top:6px;font-weight:600">예정 업무 (아직 안 씀)</div>`+pl.map(line).join(''):''}</div>
+  </div>`;
+}
+function budSumHTML(b){
+  const T=b.cats.reduce((s,c)=>s+c.total,0),U=b.cats.reduce((s,c)=>s+budUsed(c),0),P=b.cats.reduce((s,c)=>s+budPlan(c),0);
+  return `<div class="bsum"><span>총 품의 가능액 <b class="num">${won(T)}</b></span><span>집행 <b class="num">${won(U)}</b></span><span>예정 <b class="num">${won(P)}</b></span><span>예정 반영 후 잔액 <b class="num">${won(T-U-P)}</b></span></div>`;
+}
+function openBudget(){
+  UI.budOpen=true;
+  const b=ST.budget,has=b&&Array.isArray(b.cats)&&b.cats.length;
+  show(`<h3>예산 현황 <span class="hint">${has&&b.asOf?short(b.asOf)+' 기준':''}</span></h3>
+  <div id="b-view">${has?budSumHTML(b)+`<div class="bgrid">${b.cats.map(budCatHTML).join('')}</div>`:'<div class="empty">등록된 예산 현황이 없어요.'+(isAdmin?'<br>[수정]에서 현황 텍스트를 붙여넣으세요.':'')+'</div>'}</div>
+  <div class="log" id="log"></div>
+  <div class="mfoot"><div class="l">${has?'<button class="btn" id="b-copy">보고용 텍스트 복사</button>':''}</div><div class="r">${isAdmin?'<button class="btn" id="b-edit">수정</button>':''}<button class="btn" data-close>닫기</button></div></div>`,true);
+  if(has)fillLog(b);
+  const cp=document.getElementById('b-copy');
+  if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(budText(b));toast('복사했어요')}catch(e){toast('복사하지 못했어요')}};
+  const ed=document.getElementById('b-edit');if(ed)ed.onclick=()=>editBudget();
+}
+function editBudget(){
+  if(!isAdmin)return;
+  UI.budOpen=false;
+  const b=ST.budget;
+  const init=(b&&b.raw)||(b&&b.cats?budText(b):'[수상팀 예산 현황] '+(new Date().getMonth()+1)+'.'+new Date().getDate()+'. 기준\n\n■ 비목명 0원\n - 집행 내역 0원');
+  show(`<h3>예산 현황 수정 <span class="hint">보드 소유자만 바꿀 수 있어요</span></h3>
+  <div class="f"><label for="b-raw">현황 텍스트 (메신저로 보내는 형식 그대로 붙여넣기)</label><textarea id="b-raw" style="min-height:220px;line-height:1.6">${esc(init)}</textarea>
+  <div class="hint">■ 줄은 비목과 품의 가능액, - 줄은 집행 내역이에요. 이름에 "(예정)"이 들어간 줄은 집행이 아니라 예정 업무로 따로 보여요. 잔액은 자동으로 계산돼요(적힌 잔액과 다르면 알려 드려요). "11.17. 기준"처럼 쓰면 기준일로 잡혀요.</div></div>
+  <div id="b-prev"></div>
+  <div class="mfoot"><div></div><div class="r"><button class="btn" id="b-cancel">취소</button><button class="btn primary" id="saveBtn">저장</button></div></div>`,true);
+  const prev=()=>{const p=budParse(val('b-raw'));document.getElementById('b-prev').innerHTML=(p.warn.length?`<div class="warnbox">${p.warn.map(esc).join('<br>')}</div>`:'')+(p.cats.length?`<div class="hint" style="margin-bottom:6px">미리보기 · 기준일 ${p.asOf?short(p.asOf):'없음(오늘로 저장)'}</div>`+budSumHTML(p)+`<div class="bgrid">${p.cats.map(budCatHTML).join('')}</div>`:'<div class="empty">■ 로 시작하는 비목 줄이 없어요.</div>')};
+  document.getElementById('b-raw').addEventListener('input',prev);prev();
+  document.getElementById('b-cancel').onclick=()=>openBudget();
+  document.getElementById('saveBtn').onclick=async()=>{
+    const raw=document.getElementById('b-raw').value.replace(/\s+$/,''),p=budParse(raw);
+    if(!p.cats.length)return toast('■ 로 시작하는 비목 줄을 넣어 주세요');
+    if(blockPII(raw))return;
+    if(await write(()=>db.doc('config/budget').set({asOf:p.asOf||todayStr(),cats:p.cats,raw,...stamp()}),'예산 현황을 저장했어요')){ST.budget={asOf:p.asOf||todayStr(),cats:p.cats,raw,...stamp()};openBudget()}
+  };
+}
+
+/* ============ 소양호 선착장 현황 ============ */
+const dockLines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const dockMoor=d=>[...dockLines(d&&d.moorMain),...dockLines(d&&d.moorSmall),...dockLines(d&&d.moorSpare)];
+function renderDock(){
+  const b=document.getElementById('dockBar');if(!b)return;
+  const d=ST.dock;
+  if(!ST.loaded.dock){b.className='dock';b.innerHTML='<b>⚓ 소양호 선착장</b><span class="hint">불러오는 중…</span>';return}
+  if(!d){b.className='dock';b.innerHTML='<b>⚓ 소양호 선착장</b><span class="hint">현황 미등록 · 눌러서 입력</span>';return}
+  const mm=dockLines(d.moorMain).length,mk=dockLines(d.moorSmall).length,ms=dockLines(d.moorSpare).length;
+  const mN=dockMoor(d).length;
+  b.className='dock';
+  b.innerHTML=`<b>⚓ 소양호 선착장</b><span>선령초과 계류 <b class="num">${mN}</b>척</span><span class="hint">본부교 ${mm} · 본부교 소형 ${mk} · 예비부교 ${ms}${isDate(d.moorChecked)?' · '+short(d.moorChecked)+' 확인':''}</span>`;
+}
+function openDock(){
+  const d=ST.dock||{},has=!!ST.dock,mMain=dockLines(d.moorMain),mSmall=dockLines(d.moorSmall),mSpare=dockLines(d.moorSpare);
+  show(`<h3>소양호 선착장 · 선령초과 선박 계류현황 <span class="hint">${d.updatedAt?short(d.updatedAt)+' 갱신':''}</span></h3>
+  ${has?'':'<div class="empty">아직 등록된 계류현황이 없어요. [수정]에서 넣어 주세요.</div>'}
+  <div class="bsum"><span>총 <b class="num">${mMain.length+mSmall.length+mSpare.length}척</b></span>${d.moorChecked?`<span>${isDate(d.moorChecked)?d.moorChecked.slice(2).replace(/-/g,'.')+'.':esc(d.moorChecked)} ${esc(d.moorHow||'')} 기준</span>`:''}</div>
+  <div class="bgrid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${[['본부교',mMain],['본부교 소형',mSmall],['예비부교',mSpare]].map(([n,l])=>`<div class="bcat"><div class="bhead"><b>${n}</b><span class="num">${l.length}척</span></div><div style="display:flex;flex-wrap:wrap;gap:6px">${l.length?l.map(v=>`<span class="tag" style="font-size:14px;padding:3px 9px">${esc(v)}</span>`).join(''):'<span class="hint">없음</span>'}</div></div>`).join('')}</div>
+  ${d.memo?`<div class="nbody" style="margin-top:12px;font-size:14px">${esc(d.memo)}</div>`:''}
+  <div class="log" id="log"></div>
+  <div class="mfoot"><div></div><div class="r">${canWrite===false?'':'<button class="btn" id="d-edit">수정</button>'}<button class="btn" data-close>닫기</button></div></div>`,true);
+  if(has)fillLog(d);
+  const ed=document.getElementById('d-edit');if(ed)ed.onclick=()=>editDock();
+}
+function editDock(){
+  const d=ST.dock||{};
+  show(`<h3>선령초과 선박 계류현황 수정</h3>${PIIBOX}
+  <div class="row2"><div class="f"><label for="d-mc">계류현황 확인일</label><input type="date" id="d-mc" value="${esc(d.moorChecked)}"></div>
+  <div class="f"><label for="d-mh">확인 방법 (선택)</label><input id="d-mh" value="${esc(d.moorHow)}" placeholder="예) 출장 확인"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div class="f"><label for="d-mm">본부교 (한 줄에 한 척)</label><textarea id="d-mm" style="min-height:120px">${esc(d.moorMain)}</textarea></div>
+  <div class="f"><label for="d-mk">본부교 소형 (한 줄에 한 척)</label><textarea id="d-mk" style="min-height:120px">${esc(d.moorSmall)}</textarea></div>
+  <div class="f"><label for="d-ms">예비부교 (한 줄에 한 척)</label><textarea id="d-ms" style="min-height:120px">${esc(d.moorSpare)}</textarea></div></div>
+  <div class="hint" style="margin:-4px 0 10px">선령초과 계류 선박을 적어요. 예) 소양7호(69톤)</div>
+  <div class="f"><label for="d-memo">메모</label><textarea id="d-memo">${esc(d.memo)}</textarea></div>
+  <div class="mfoot"><div></div><div class="r"><button class="btn" id="d-cancel">취소</button><button class="btn primary" id="saveBtn">저장</button></div></div>`,true);
+  document.getElementById('d-cancel').onclick=()=>openDock();
+  document.getElementById('saveBtn').onclick=async()=>{
+    const nd={moorChecked:val('d-mc'),moorHow:val('d-mh'),moorMain:document.getElementById('d-mm').value.trim(),moorSmall:document.getElementById('d-mk').value.trim(),moorSpare:document.getElementById('d-ms').value.trim(),memo:val('d-memo'),...stamp()};
+    if(blockPII(nd.moorHow,nd.moorMain,nd.moorSmall,nd.moorSpare,nd.memo))return;
+    const full={...nd,createdBy:d.createdBy||me,createdAt:d.createdAt||todayStr()};
+    if(await write(()=>db.doc('dock/status').set(full),'선착장 현황을 저장했어요')){ST.dock=full;ST.loaded.dock=true;renderDock();openDock()}
+  };
+}
+
+/* ============ 이번 주 주요업무 ============ */
+const mdw=s=>{const d=parse(s);return (d.getMonth()+1)+'.'+d.getDate()+'.('+DOW[d.getDay()]+')'};
+const md=s=>{const d=parse(s);return (d.getMonth()+1)+'.'+d.getDate()+'.'};
+const expT=x=>String(x.title||'').replace(/^하천점용\s*/,'');
+function byOwner(list){
+  const m=new Map();list.forEach(x=>{const k=x.owner||'담당자 없음';if(!m.has(k))m.set(k,[]);m.get(k).push(x)});
+  const order=[...ST.members,'담당자 없음'],ix=k=>{const i=order.indexOf(k);return i<0?99:i};
+  return [...m.entries()].sort((a,b)=>ix(a[0])-ix(b[0]));
+}
+const WATERS=[['소양호·춘천호',/소양호|춘천호/],['홍천강',/홍천강/],['의암호·공지천',/의암호|공지천/],['청평호',/청평호/]];
+function byWater(list){
+  const out=WATERS.map(([n])=>[n,[]]),etc=[];
+  list.forEach(x=>{const i=WATERS.findIndex(([,re])=>re.test(String(x.title||'')));(i<0?etc:out[i][1]).push(x)});
+  if(etc.length)out.push(['기타',etc]);
+  return out.filter(([,l])=>l.length);
+}
+function wkData(){
+  const t=todayStr(),ws=weekStart(t),we=addDays(ws,6),nws=addDays(ws,7),nwe=addDays(ws,13);
+  const ex=ST.expiry.filter(x=>!x.archived&&isDate(x.expire)&&keep(x.owner));
+  const byExp=(a,b)=>a.expire.localeCompare(b.expire)||String(a.title).localeCompare(String(b.title));
+  const pend=ex.filter(x=>x.status==='안내 전'&&x.expire>=t);
+  const tasks=ST.tasks.filter(x=>!x.archived&&!x.done&&isDate(x.due)).filter(keepTask).sort((a,b)=>a.due.localeCompare(b.due));
+  return {t,ws,we,
+    expThis:ex.filter(x=>x.expire>=ws&&x.expire<=we).sort(byExp),
+    noticeThis:pend.filter(x=>{const n=expNotice(x);return n>=ws&&n<=we}).sort(byExp),
+    overdue:pend.filter(x=>expNotice(x)<ws).sort(byExp),
+    expNext:ex.filter(x=>x.expire>=nws&&x.expire<=nwe).sort(byExp),
+    taskOver:tasks.filter(x=>x.due<t),
+    taskWeek:tasks.filter(x=>x.due>=t&&x.due<=we),
+    recs:recOccur(ws,we).filter(x=>!x.done)};
+}
+const wkLine=(kind,id,date,title,tags)=>`<button class="wline" data-act="edit" data-kind="${kind}" data-id="${esc(id)}"><span class="num wd">${esc(date)}</span><span class="wt" title="${esc(title)}">${esc(title)}</span>${tags||''}</button>`;
+const wkSec=(title,n,body,cls)=>`<div class="wsec ${cls||''}"><div class="wsh"><b>${title}</b><span class="num">${n}</span></div>${body||'<div class="hint">없음</div>'}</div>`;
+function wkHTML(w){
+  const st=x=>`<span class="tag who">${esc(x.owner||'담당 없음')}</span><span class="tag ${x.status==='안내 전'?'ex':''}">${esc(x.status||'')}</span>`;
+  const ex=(x,d)=>wkLine('exp',x.id,d,expT(x),st(x));
+  const grp=(list,lab)=>byWater(list).map(([o,l])=>`<div class="wgrp">${esc(o)} · ${l.length}건</div>`+l.map(x=>ex(x,lab(x))).join('')).join('');
+  const tk=x=>wkLine('task',x.id,short(x.due),(x.type==='mw'?'[민원] ':'')+x.title,`<span class="tag who">${esc(x.owner||'담당 없음')}</span>${x.review?'<span class="tag ck">확인 대기</span>':''}`);
+  const rc=o=>wkLine('recdef',o.r.id,short(o.due),o.r.title,`<span class="tag who">${esc(o.r.owner||'담당 없음')}</span>`);
+  const who=UI.who==='all'?'팀 전체':UI.who==='__none'?'담당자 없음':UI.who;
+  return `<div class="hint" style="margin:-6px 0 12px">${esc(who)} 기준(상단 '보기'를 따라요) · 항목을 누르면 바로 수정할 수 있어요.</div>
+  <div class="wgrid">
+  <div class="wcol"><div class="wh">하천점용·유효기간</div>
+    ${wkSec('이번 주 만료',w.expThis.length,w.expThis.map(x=>ex(x,short(x.expire)+(x.status==='안내 전'?' ⚠':''))).join(''),w.expThis.some(x=>x.status==='안내 전')?'crit':'')}
+    ${wkSec('이번 주 안내문 발송 대상',w.noticeThis.length,grp(w.noticeThis,x=>'안내 '+short(expNotice(x))))}
+    ${wkSec('안내문 발송 확인 필요',w.overdue.length,grp(w.overdue,x=>'만료 '+short(x.expire)),w.overdue.length?'warn':'')}
+    ${w.expNext.length?wkSec('다음 주 만료 예정',w.expNext.length,w.expNext.map(x=>ex(x,short(x.expire))).join('')):''}
+  </div>
+  <div class="wcol"><div class="wh">할 일·민원·정기업무</div>
+    ${wkSec('기한 경과',w.taskOver.length,w.taskOver.map(tk).join(''),w.taskOver.length?'crit':'')}
+    ${wkSec('이번 주 마감',w.taskWeek.length,w.taskWeek.map(tk).join(''))}
+    ${wkSec('이번 주 정기업무 (남은 것)',w.recs.length,w.recs.map(rc).join(''))}
+  </div></div>`;
+}
+function wkText(w,onlyExp){
+  const L=['[수상안전팀] '+(onlyExp?'하천점용허가 주간 브리핑':'이번 주 주요업무')+' ('+md(w.ws)+'~'+md(w.we)+')'];
+  const sec=(t,list,fn)=>{L.push('','■ '+t+(list.length?' ('+list.length+'건)':''));if(!list.length)L.push(' - 없음');else fn(list)};
+  const exl=x=>L.push(' - '+mdw(x.expire)+' '+expT(x)+' / '+(x.owner||'담당 없음')+(x.status==='안내 전'?' ⚠안내 전':''));
+  const og=list=>byWater(list).forEach(([o,l])=>{L.push(' ['+o+' '+l.length+'건]');l.forEach(x=>L.push(' - 만료 '+mdw(x.expire)+' '+expT(x)+' / '+(x.owner||'담당 없음')))});
+  sec('이번 주 만료',w.expThis,l=>l.forEach(exl));
+  sec('이번 주 갱신 안내문 발송 대상',w.noticeThis,og);
+  sec('안내문 발송 확인 필요',w.overdue,og);
+  if(w.expNext.length)sec('다음 주 만료 예정',w.expNext,l=>l.forEach(exl));
+  if(!onlyExp){
+    const tl=x=>L.push(' - '+mdw(x.due)+' '+(x.type==='mw'?'[민원] ':'')+x.title+' / '+(x.owner||'담당 없음'));
+    sec('기한 경과 할 일',w.taskOver,l=>l.forEach(tl));
+    sec('이번 주 마감 할 일·민원',w.taskWeek,l=>l.forEach(tl));
+    sec('이번 주 정기업무',w.recs,l=>l.forEach(o=>L.push(' - '+mdw(o.due)+' '+o.r.title+' / '+(o.r.owner||'담당 없음'))));
+    const b=ST.budget;
+    if(b&&Array.isArray(b.cats)&&b.cats.length){
+      L.push('','■ 남은 예산'+(b.asOf?' ('+md(b.asOf)+' 기준)':''));
+      b.cats.forEach(c=>L.push(' - '+c.name+' '+won(c.total-budUsed(c))));
+    }
+  }
+  return L.join('\n');
+}
+function openWeek(){
+  UI.wkOpen=true;const w=wkData();
+  show(`<h3>이번 주 주요업무 <span class="hint">${short(w.ws)} ~ ${short(w.we)}</span></h3>
+  <div id="w-view">${wkHTML(w)}</div>
+  <div class="mfoot"><div class="l"><button class="btn primary" id="w-copy">보고용 텍스트 복사</button><button class="btn" id="w-copy2">하천점용만 복사</button></div><div class="r"><button class="btn" data-close>닫기</button></div></div>`,true);
+  const cp=async o=>{try{await navigator.clipboard.writeText(wkText(wkData(),o));toast('복사했어요')}catch(e){toast('복사하지 못했어요')}};
+  document.getElementById('w-copy').onclick=()=>cp(false);
+  document.getElementById('w-copy2').onclick=()=>cp(true);
 }
 
 /* ============ 이용 규칙 ============ */
@@ -651,7 +968,7 @@ const RULES=[
  ['개인정보 금지','민원인·신청인·업체 대표의 이름, 연락처, 주소, 주민번호는 적지 않아요. "○○리 하천점용 민원"처럼 익명으로 적어요.'],
  ['기록 범위','건명, 기한, 업무분야, 담당자, 진행 상태만 적어요. 비공개 문서 내용은 붙여넣지 않아요.'],
  ['완료와 확인','처리한 사람이 직접 체크해요. 확인자가 지정된 건은 확인자가 [확인]을 눌러야 완료돼요.'],
- ['삭제 대신 보관','필요 없어진 항목은 [보관(숨기기)]을 눌러요. 완전 삭제가 필요하면 관리자에게 요청해요.'],
+ ['삭제 대신 보관','필요 없어진 항목은 [보관(숨기기)]을 눌러요. 내가 작성한 항목은 직접 삭제할 수 있고, 다른 사람이 작성한 항목의 삭제는 관리자(이동현)에게 요청해요.'],
  ['설정은 관리자만','팀원 명단, 공휴일, 유효기간 안내 시점 변경은 관리자에게 요청해요.'],
  ['보드 화면은 수정하지 않기','편집자 권한이 있어도 보드 화면(코드)을 고치거나 다시 올리지 않아요. 개선 의견은 관리자에게 알려 주세요.'],
  ['링크 공유 금지','보드 링크는 팀 밖으로 보내지 않아요. 새 팀원 추가는 관리자가 해요.'],
@@ -665,6 +982,158 @@ function openRules(first){
 }
 document.getElementById('ruleBtn').onclick=()=>openRules(false);
 
+/* ============ 한 줄 입력 (규칙 기반) ============ */
+const AREA_KEYS=[
+ ['하천점용허가',/하천점용|점용허가|점용료|하천\s*점용/],
+ ['수상레저',/수상레저|레저기구|레저사업|조종면허/],
+ ['유·도선',/유선|도선|유·도선|유도선/],
+ ['단속',/단속|원상회복|불법|무단|계고|고발|과태료|이행\s*확인/],
+ ['선착장 민간위탁',/민간위탁|위탁|사용료|수탁/],
+ ['선착장 시설보수',/선착장|부잔교|시설|수리|보수|AED/i],
+ ['관공선',/관공선|50[26]호|강원50\d|선박검사|발전기/],
+ ['예산·회계·서무',/예산|회계|서무|출장비|지출|품의|결의|정산|e호조/]];
+const DOWS='일월화수목금토';
+function qParse(raw,today){
+  today=today||todayStr();
+  let t=' '+raw.trim()+' ',o={type:'task',due:'',owner:'',checker:'',area:'',pri:'보통',no:'',done:false,cmd:'add',notes:[]};
+  const take=re=>{const m=t.match(re);if(m){t=t.replace(m[0],' ');}return m};
+  let m;
+  if((m=take(/^\s*완료\s*[:：]?\s*/))){o.cmd='done'}
+  else if((m=take(/^\s*(민원\s*(추가)?|민원접수)\s*[:：]\s*/))){o.type='mw'}
+  else take(/^\s*(할\s*일|할일|업무|todo)\s*[:：]\s*/i);
+  if(o.cmd!=='done'&&/민원/.test(t))o.type='mw';
+  // 개인정보
+  // 우선순위
+  if(take(/\s(긴급|급함|급히|중요|!!+)\s/))o.pri='높음';
+  // 접수번호
+  if((m=take(/접수\s*번호\s*[:：]?\s*([\w-]+)/)))o.no=m[1];
+  // 확인자 / 담당자 (팀원 이름)
+  const names=(ST.members||[]).slice().sort((a,b)=>b.length-a.length);
+  const esc_=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  for(const n of names){
+    const N=esc_(n);
+    let r=t.match(new RegExp('(확인자|확인|크로스체크|검토)\\s*[:：]?\\s*'+N+'(님)?'))||t.match(new RegExp(N+'(님)?\\s*(이|가)?\\s*(확인|검토|크로스체크)(해\\s*줘|요청|자)?(?![가-힣]*(하기|할|하자))'));
+    if(r&&!o.checker){o.checker=n;t=t.replace(r[0],' ');continue}
+  }
+  for(const n of names){
+    if(n===o.checker)continue;
+    const N=esc_(n);
+    const r=t.match(new RegExp('(담당자?|담당은)\\s*[:：]?\\s*'+N+'(님)?'))||t.match(new RegExp(N+'(님)?\\s*(담당|이|가|씨|주무관)?(?=\\s|$|,)'));
+    if(r&&!o.owner){o.owner=n;t=t.replace(r[0],' ')}
+  }
+  // 날짜
+  const T=parse(today),Y=T.getFullYear();
+  const fix=(y,mo,d)=>{const s=y+'-'+pad(mo)+'-'+pad(d);return isDate(s)&&parse(s).getDate()===d?s:''};
+  const dowIdx=c=>DOWS.indexOf(c);
+  const nextDow=(base,idx,minAdd)=>{let d=addDays(base,minAdd);while(parse(d).getDay()!==idx)d=addDays(d,1);return d};
+  const suffix='\\s*(까지|에|날|중|안에|전까지)?';
+  if((m=take(new RegExp('(\\d{4})[-./](\\d{1,2})[-./](\\d{1,2})'+suffix))))o.due=fix(+m[1],+m[2],+m[3]);
+  else if((m=take(new RegExp('(\\d{1,2})\\s*월\\s*(\\d{1,2})\\s*일'+suffix)))||(m=take(new RegExp('(?<![\\d-])(\\d{1,2})[/.](\\d{1,2})(?![\\d])(\\([^)]\\))?'+suffix)))){
+    let y=Y,d=fix(y,+m[1],+m[2]);if(d&&d<addDays(today,-30))d=fix(y+1,+m[1],+m[2]);o.due=d;
+  }
+  else if((m=take(new RegExp('(오늘|금일)'+suffix))))o.due=today;
+  else if((m=take(new RegExp('(내일|명일)'+suffix))))o.due=addDays(today,1);
+  else if((m=take(new RegExp('(모레)'+suffix))))o.due=addDays(today,2);
+  else if((m=take(new RegExp('(\\d{1,3})\\s*일\\s*(후|뒤)'+suffix))))o.due=addDays(today,+m[1]);
+  else if((m=take(new RegExp('(다다음\\s*주|다음\\s*주|담주|차주|이번\\s*주|금주)\\s*([일월화수목금토])\\s*요일?'+suffix)))){
+    const ws=weekStart(today),add=/다다음/.test(m[1])?14:/다음|담주|차주/.test(m[1])?7:0;
+    o.due=addDays(ws,add+((dowIdx(m[2])+6)%7));
+  }
+  else if((m=take(new RegExp('(이번\\s*주|금주)\\s*(내|안|까지|중)'))))o.due=addDays(weekStart(today),4);
+  else if((m=take(new RegExp('(다음\\s*주|담주|차주)\\s*(내|안|까지|중)?'))))o.due=addDays(weekStart(today),11);
+  else if((m=take(new RegExp('(이번\\s*달|이달|금월)\\s*(말|말일|안|내|까지)'))))o.due=fix(Y,T.getMonth()+1,lastDom(Y,T.getMonth()));
+  else if((m=take(new RegExp('(?<![가-힣])([일월화수목금토])요일'+suffix))))o.due=nextDow(today,dowIdx(m[1]),1);
+  else if((m=take(new RegExp('(?<![\\d/.-])(\\d{1,2})\\s*일'+suffix+'(?=\\s)')))){
+    const d=+m[1];let s=fix(Y,T.getMonth()+1,d);if(s&&s<today){const nm=T.getMonth()+1;s=nm===12?fix(Y+1,1,d):fix(Y,nm+1,d)}o.due=s;
+  }
+  // 분야: 명시된 분야명이 따로 쓰였으면 제거, 아니면 내용으로 추정
+  for(const a of ST.areas){const r=t.match(new RegExp('(\\s|분야\\s*[:：]?\\s*)'+esc_(a)+'(\\s|$)'));if(r){o.area=a;if(/분야/.test(r[0])||t.trim().endsWith(a)){t=t.replace(r[0],' ')}break}}
+  if(!o.area){for(const [a,re] of AREA_KEYS){if(ST.areas.includes(a)&&re.test(t)){o.area=a;o.notes.push('분야 추정');break}}}
+  // 제목 정리
+  let title=t.replace(/\s+/g,' ').replace(/\s*[,，]\s*$/,'').replace(/^\s*[,，:：-]\s*/,'').trim();
+  title=title.replace(/\s*(까지|해야\s*함|해야\s*돼|하기로|해\s*줘|부탁해?)\s*$/,'').replace(/\s*(을|를)\s*$/,'').trim();
+  {const w=title.split(' ');if(w.length>1&&w.slice(0,-1).some(x=>x.startsWith(w[w.length-1])))w.pop();title=w.join(' ')}
+  o.title=title;
+  if(!o.owner){const dn=defOwner();if(dn&&dn!==o.checker){o.owner=dn}}
+  if(o.checker&&o.checker===o.owner)o.checker='';
+  if(!o.checker&&o.cmd!=='done'){const a=autoChecker(o.title,o.area,o.owner);if(a){o.checker=a.checker;o.auto=true}}
+  return o;
+}
+function qFindTask(q){
+  const words=q.replace(/\s+/g,' ').trim().split(' ').filter(w=>w.length>=2);
+  const open=ST.tasks.filter(x=>!x.archived&&!x.done);
+  let best=null,score=0;
+  open.forEach(x=>{const s=words.filter(w=>x.title.includes(w)).length;if(s>score){score=s;best=x}});
+  return score?best:null;
+}
+let QP=null;
+function qPreview(){
+  const box=document.getElementById('qPrev'),raw=document.getElementById('qIn').value.trim();
+  if(!raw){box.hidden=true;QP=null;return}
+  const p=qParse(raw);QP=p;box.hidden=false;
+  if(p.cmd==='done'){
+    const x=qFindTask(p.title||raw.replace(/^완료\s*[:：]?/,''));QP.target=x;
+    box.innerHTML=x?`<b>완료 처리:</b> ${esc(x.title)} ${x.checker?'<span class="tag ck">확인자 '+esc(x.checker)+' · 확인 대기로 넘어가요</span>':''} <button class="btn primary" id="qGo">완료</button>`:'<span class="hint">이 이름이 들어간 진행 중인 할 일을 못 찾았어요.</span>';
+  }else{
+    const pii=piiCheck(raw);
+    const miss=[];if(!p.title)miss.push('내용');if(!p.due)miss.push('날짜');if(!p.area)miss.push('분야');
+    box.innerHTML=`${pii?`<div class="warnbox" style="margin:0 0 6px">${pii} 형식이 있어요. 개인정보는 적지 마세요.</div>`:''}
+    <span class="tag ${p.type==='mw'?'mw':''}">${p.type==='mw'?'민원':'할 일'}</span>
+    <b>${esc(p.title||'(내용 없음)')}</b>
+    <span class="tag">${p.due?short(p.due):'기한 없음'}</span>
+    <span class="tag">${esc(p.area||'분야 없음')}</span>
+    ${p.owner?`<span class="tag who">담당 ${esc(p.owner)}</span>`:'<span class="tag">담당 없음</span>'}
+    ${p.checker?`<span class="tag ck">확인 ${esc(p.checker)}${p.auto?' (자동)':''}</span>`:''}
+    ${p.pri==='높음'?'<span class="tag" style="color:var(--crit)">★ 높음</span>':''}
+    ${p.no?`<span class="tag">접수 ${esc(p.no)}</span>`:''}
+    <span class="hint">${miss.length?'빠진 것: '+miss.join(', ')+' · ':''}Enter 등록 · 고칠 게 있으면 [자세히]</span>
+    <button class="btn primary" id="qGo" ${pii||!p.title?'disabled':''}>등록</button> <button class="btn" id="qMore">자세히</button>`;
+  }
+  const go=document.getElementById('qGo');if(go)go.onclick=qCommit;
+  const mo=document.getElementById('qMore');if(mo)mo.onclick=()=>{const p=QP;openTask(null,p.due||'',p.type);setTimeout(()=>{const s=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null)e.value=v};s('x-title',p.title);s('t-area',p.area);s('t-due',p.due);s('t-owner',p.owner);s('t-checker',p.checker);s('t-pri',p.pri);s('t-no',p.no)},40)};
+}
+async function qCommit(){
+  const p=QP;if(!p)return;
+  if(p.cmd==='done'){
+    const x=p.target;if(!x)return toast('완료할 할 일을 못 찾았어요');
+    const d=x.checker?{review:true,reviewBy:me}:{done:true,doneAt:todayStr(),reviewBy:me};
+    if(await write(()=>db.doc('tasks/'+x.id).update({...d,...stamp()}),x.checker?'확인 대기로 넘겼어요':'완료했어요')){document.getElementById('qIn').value='';qPreview()}
+    return;
+  }
+  if(!p.title)return toast('내용을 입력하세요');
+  if(blockPII(p.title,document.getElementById('qIn').value))return;
+  const d={title:p.title,type:p.type,area:p.area,due:p.due,pri:p.pri,owner:p.owner,checker:p.checker,no:p.no,memo:'',...(p.auto?{autoCheck:true}:{}),...stamp()};
+  if(await write(()=>db.doc('tasks/'+newId('t-')).set({...d,done:false,review:false,doneAt:null,createdBy:me,createdAt:todayStr()}),'등록했어요: '+p.title)){document.getElementById('qIn').value='';qPreview()}
+}
+document.getElementById('qIn').addEventListener('input',qPreview);
+document.getElementById('qIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(QP&&(QP.cmd==='done'?QP.target:QP.title))qCommit()}if(e.key==='Escape'){e.target.value='';qPreview()}});
+
+/* ============ 내 이름 ============ */
+function updateMe(){
+  const b=document.getElementById('myName');if(!b)return;
+  if(!me||!db){b.hidden=true;return}
+  b.hidden=false;b.textContent=myName()?'나: '+myName():'내 이름 정하기';
+  if(ST.loaded.people&&!myName()&&ST.members.length&&back.hidden&&!UI.namePromptShown){setTimeout(()=>{if(back.hidden&&!myName()&&!UI.namePromptShown){UI.namePromptShown=true;openNamePicker(true)}},700)}
+}
+function openNamePicker(first){
+  const cur=myName();
+  const taken=Object.entries(ST.people).filter(([id])=>id!==me).map(([,n])=>n);
+  show(`<h3>보드에서 쓸 내 이름</h3>
+  <div class="hint" style="margin:-6px 0 12px">${first?'처음 오셨네요. ':''}팀원 명단에서 본인 이름을 골라 주세요. 작성·처리 기록에 이 이름이 남고, 새로 등록할 때 담당자 기본값이 돼요.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">${ST.members.map(n=>`<button class="btn ${n===cur?'primary':''}" data-pick="${esc(n)}" ${taken.includes(n)?'title="다른 계정이 이미 고른 이름이에요"':''}>${esc(n)}${taken.includes(n)?' ·사용 중':''}</button>`).join('')}</div>
+  <div class="hint" style="margin-top:10px">명단에 이름이 없으면 보드 관리자(이동현)에게 추가를 요청하세요.</div>
+  <div class="mfoot"><div></div><div class="r"><button class="btn" data-close>${first?'나중에':'닫기'}</button></div></div>`);
+  modal.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{const n=b.dataset.pick;
+    if(taken.includes(n)&&!isAdmin){toast('다른 계정이 이미 고른 이름이에요. 관리자에게 문의하세요.');return}
+    if(await write(()=>db.doc('people/'+me).set({name:n,at:todayStr()}),'이제 보드에서 “'+n+'”(으)로 표시돼요'))closeModal()});
+}
+document.getElementById('myName').onclick=()=>openNamePicker(false);
+/* ============ 화면 모드 ============ */
+const THEMES=['auto','dark','light'],THEME_L={auto:'자동',dark:'다크',light:'라이트'};
+function applyTheme(t){if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);document.getElementById('themeBtn').textContent='화면: '+THEME_L[t];try{localStorage.setItem('team-board-theme',t)}catch(e){}}
+let _th='auto';try{_th=localStorage.getItem('team-board-theme')||'auto'}catch(e){}
+if(!THEMES.includes(_th))_th='auto';applyTheme(_th);
+document.getElementById('themeBtn').onclick=()=>{_th=THEMES[(THEMES.indexOf(_th)+1)%3];applyTheme(_th)};
 /* ============ 클릭 처리 ============ */
 const COL={task:'tasks',exp:'expiry',rec:'recs',note:'notes'};
 document.addEventListener('click',async e=>{
@@ -675,6 +1144,8 @@ document.addEventListener('click',async e=>{
   if(del){
     if(!del.classList.contains('arm')){del.classList.add('arm');del.textContent='한 번 더 누르면 완전 삭제';return}
     const {kind,id}=del.dataset;
+    const x=({task:ST.tasks,exp:ST.expiry,rec:ST.recs,note:ST.notes}[kind]||[]).find(v=>v.id===id);
+    if(!isAdmin&&!(x&&me&&x.createdBy===me)){toast('내가 작성한 항목만 삭제할 수 있어요');return}
     if(await write(()=>db.doc(COL[kind]+'/'+id).delete(),'삭제했어요'))closeModal();
     return;
   }
@@ -684,6 +1155,7 @@ document.addEventListener('click',async e=>{
   if(act==='day'){openDay(t.dataset.date);return}
   if(act==='note'){openNote(id);return}
   if(act==='showDone'){UI.showDone=!UI.showDone;render();return}
+  if(act==='showRv'){UI.showRv=!UI.showRv;render();return}
   if(act==='edit'){if(kind==='task')openTask(id);else if(kind==='exp')openExp(id);else if(kind==='recdef')openRec(id);return}
   if(act==='confirm'){
     const x=ST.tasks.find(v=>v.id===id);if(!x)return;
@@ -696,9 +1168,7 @@ document.addEventListener('click',async e=>{
       if(ST.recdone.has(id))await write(()=>db.doc('recdone/'+id).delete());else await write(()=>db.doc('recdone/'+id).set({rec:rid,period,at:todayStr(),by:me}));
     }else if(kind==='exp'){
       const x=ST.expiry.find(v=>v.id===id);if(!x)return;
-      const next={'안내 전':'안내 완료','안내 완료':'갱신 처리중','갱신 처리중':'갱신 처리중'}[x.status];
-      if(!next){openExp(id);return}
-      if(x.status==='갱신 처리중'){toast('갱신 완료는 점검 항목을 체크한 뒤 수정 창에서 바꿔 주세요');openExp(id);return}
+      const next=x.status==='안내 전'?'안내 완료':'안내 전';
       await write(()=>db.doc('expiry/'+id).update({status:next,...stamp()}),'“'+next+'”(으)로 바꿨어요');
     }else{
       const x=ST.tasks.find(v=>v.id===id);if(!x)return;
@@ -715,6 +1185,9 @@ document.getElementById('addTask').onclick=()=>openTask(null,null,'task');
 document.getElementById('addRight').onclick=()=>UI.right==='rec'?openRec():openExp();
 document.getElementById('setBtn').onclick=()=>openSettings();
 document.getElementById('noteBtn').onclick=()=>openNotes();
+document.getElementById('budBtn').onclick=()=>openBudget();
+document.getElementById('dockBar').onclick=()=>openDock();
+document.getElementById('wkBtn').onclick=()=>openWeek();
 function setRight(r){UI.right=r;document.getElementById('tabRec').classList.toggle('on',r==='rec');document.getElementById('tabExp').classList.toggle('on',r==='exp');document.getElementById('addRight').textContent=r==='rec'?'+ 정기':'+ 유효기간';render()}
 document.getElementById('tabRec').onclick=()=>setRight('rec');
 document.getElementById('tabExp').onclick=()=>setRight('exp');
@@ -739,4 +1212,6 @@ let _seen=null;try{_seen=localStorage.getItem('team-board-rules')}catch(e){_seen
 if(!_seen)setTimeout(()=>openRules(true),600);
 start();
 </script>
+</body></html>
+
 </body></html>
